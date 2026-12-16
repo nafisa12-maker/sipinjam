@@ -5,7 +5,7 @@ define('DENDA_PER_HARI', 2000);
 
 // ubah tanggal 2024-08-17 jadi 17 Agustus 2024
 function format_tanggal($tgl) {
-    $bulan = array('Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember');
+   $bulan = array('', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember');
     $x = explode('-', $tgl);
     return $x[2] . ' ' . $bulan[(int)$x[1]] . ' ' . $x[0];
 }

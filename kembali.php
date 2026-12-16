@@ -10,7 +10,7 @@ if (isset($_GET['id'])) {
     $tgl_kembali = date('Y-m-d');
     $denda = hitung_denda($p['tgl_batas'], $tgl_kembali);
     mysqli_query($conn, "UPDATE peminjaman SET tgl_kembali = '$tgl_kembali', denda = $denda, status = 'dikembalikan' WHERE id = $id");
-    mysqli_query($conn, "UPDATE alat SET stok = stok - 1 WHERE id = " . $p['id_alat']);
+    mysqli_query($conn, "UPDATE alat SET stok = stok + 1 WHERE id = " . $p['id_alat']);
     header("location:kembali.php?sukses=1");
 }
 
@@ -43,7 +43,7 @@ $data = mysqli_query($conn, "SELECT peminjaman.*, alat.nama FROM peminjaman JOIN
 </nav>
 
 <div class="container mt-4">
-    <h3>Pengembalain Alat</h3>
+    <h3>Pengembalian Alat</h3>
 
     <?php if (isset($_GET['sukses'])) { ?>
         <div class="alert alert-success">Alat berhasil dikembalikan.</div>
