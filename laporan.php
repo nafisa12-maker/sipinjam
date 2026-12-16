@@ -2,7 +2,13 @@
 include "koneksi.php";
 include "fungsi.php";
 
-$data = mysqli_query($conn, "SELECT p.*, a.nama AS nama_alat FROM peminjaman p JOIN alat a ON p.id_alat = a.id ORDER BY p.tgl_pinjam DESC");
+$status_filter = isset($_GET['status']) ? $_GET['status'] : '';
+$where = "";
+if ($status_filter == 'dipinjam' || $status_filter == 'dikembalikan') {
+    $where = "WHERE p.status = '$status_filter'";
+}
+
+$data = mysqli_query($conn, "SELECT p.*, a.nama AS nama_alat FROM peminjaman p JOIN alat a ON p.id_alat = a.id $where ORDER BY p.tgl_pinjam DESC");
 $total = 0;
 ?>
 <!DOCTYPE html>
@@ -32,8 +38,22 @@ $total = 0;
 </nav>
 
 <div class="container mt-4">
-    <h3>Laporan Peminjaman Alat</h3>
-    <button class="btn btn-secondary mb-3" onclick="window.print()">Cetak</button>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-0">Laporan Peminjaman Alat</h3>
+            <small class="text-muted">Lab Teknik Komputer - Politeknik Negeri Medan</small>
+        </div>
+        <button class="btn btn-primary" onclick="window.print()">Cetak Laporan</button>
+    </div>
+
+    <form method="get" class="form-inline mb-3">
+        <label class="mr-2">Filter Status:</label>
+        <select name="status" class="form-control mr-2" onchange="this.form.submit()">
+            <option value="">-- Semua Status --</option>
+            <option value="dipinjam" <?php if ($status_filter == 'dipinjam') echo 'selected'; ?>>Sedang Dipinjam</option>
+            <option value="dikembalikan" <?php if ($status_filter == 'dikembalikan') echo 'selected'; ?>>Sudah Dikembalikan</option>
+        </select>
+    </form>
 
     <table class="table table-bordered table-sm">
         <thead class="thead-dark">
@@ -43,7 +63,7 @@ $total = 0;
                 <th>NIM</th>
                 <th>Alat</th>
                 <th>Tgl Pinjam</th>
-                <th>Tgl Kembli</th>
+                <th>Tgl Kembali</th>
                 <th>Status</th>
                 <th>Denda</th>
             </tr>
@@ -61,15 +81,15 @@ $total = 0;
                 <td><?php echo $r['nama_alat']; ?></td>
                 <td><?php echo format_tanggal($r['tgl_pinjam']); ?></td>
                 <td>
-                    <?php
-                    if ($r['tgl_kembali'] == null) {
-                        echo "-";
-                    } else {
-                        echo format_tanggal($r['tgl_kembali']);
-                    }
-                    ?>
+                    <?php echo ($r['tgl_kembali'] == null) ? "-" : format_tanggal($r['tgl_kembali']); ?>
                 </td>
-                <td><?php echo $r['status']; ?></td>
+                <td>
+                    <?php if ($r['status'] == 'dipinjam') { ?>
+                        <span class="badge badge-warning">Dipinjam</span>
+                    <?php } else { ?>
+                        <span class="badge badge-success">Dikembalikan</span>
+                    <?php } ?>
+                </td>
                 <td><?php echo rupiah($r['denda']); ?></td>
             </tr>
         <?php } ?>
@@ -81,7 +101,7 @@ $total = 0;
     </table>
 </div>
 
-<footer class="text-center text-muted mt-5 mb-3">&copy; 2023 Lab Teknik Komputer - Politeknik Negeri Medan</footer>
+<footer class="text-center text-muted mt-5 mb-3">&copy; 2026 Lab Teknik Komputer - Politeknik Negeri Medan</footer>
 
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
