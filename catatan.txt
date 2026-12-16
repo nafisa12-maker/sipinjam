@@ -1,0 +1,12 @@
+SiPinjam v1.0 - Sistem Peminjaman Alat Lab
+dibuat oleh: Rizky (TK angkatan 2021) untuk tugas Pemrograman Web
+
+cara pakai:
+- import database.sql lewat phpmyadmin
+- taruh folder sipinjam di htdocs
+- buka localhost/sipinjam
+- user db root tanpa password
+
+TODO:
+- fitur cetak pdf
+- login admin
